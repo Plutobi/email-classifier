@@ -193,7 +193,7 @@ Email:
                 col2.markdown(f'<div style="font-size:1.6rem">{priority_icon}</div><span style="font-size:12px;color:#6B7280">Priority: {priority}</span>', unsafe_allow_html=True)
                 col3.markdown(f'<div style="font-size:1rem;font-weight:500;padding-top:4px">{sentiment}</div><span style="font-size:12px;color:#6B7280">Sentiment</span>', unsafe_allow_html=True)
 
-                st.markdown(f'<div class="result-card"><strong>Summary</strong><br>{data.get("summary", "")}</div>', unsafe_allow_html=True)
+                st.info(f"**Summary:** {data.get('summary', '')}")
 
                 key_points = data.get("key_points", [])
                 if key_points:
@@ -206,7 +206,7 @@ Email:
                 if draft and data.get("reply_needed", False):
                     st.divider()
                     st.markdown("### Draft Reply")
-                    st.markdown(f'<div class="result-card">{draft.replace(chr(10), "<br>")}</div>', unsafe_allow_html=True)
+                    st.text_area("", value=draft, height=250, label_visibility="collapsed")
                     st.download_button(
                         "⬇️ Download Reply",
                         data=draft,
